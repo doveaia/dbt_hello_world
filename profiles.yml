@@ -1,0 +1,27 @@
+trino:
+  outputs:
+
+    dev:
+      type: trino
+      method: none  # optional, one of {none | ldap | kerberos}
+      user: admin
+      #database: spike_source # The name of a catalog in your cluster.
+      database: spike_destination
+      host: localhost
+      port: 48080
+      #schema: dbt_postgres
+      schema: public
+      threads: 1
+
+    prod:
+      type: trino
+      method: none  # optional, one of {none | ldap | kerberos}
+      user: [prod_user]
+      password: [prod_password]  # required if method is ldap or kerberos
+      database: [database name]
+      host: [hostname]
+      port: [port number]
+      schema: [prod_schema]
+      threads: [1 or more]
+
+  target: dev

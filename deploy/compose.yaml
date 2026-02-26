@@ -1,0 +1,48 @@
+
+services:
+  postgres:
+    image: postgres
+    container_name: dbt_postgres
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-postgres}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-changeme}
+      PGDATA: /data/postgres
+    volumes:
+       - postgres:/data/postgres
+       - ./init.sql:/docker-entrypoint-initdb.d/init.sql
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    networks:
+      - postgres
+    restart: unless-stopped
+  
+  trino:
+    image: trinodb/trino
+    container_name: dbt_trino
+    ports:
+      - "${TRINO_PORT:-48080}:8080"
+    volumes:
+      - ./trino_catalogs:/etc/trino/catalog
+    networks:
+      - postgres
+    restart: unless-stopped
+
+  adminer:
+    image: adminer
+    container_name: dbt_adminer
+    restart: always
+    ports:
+      - 48082:8080
+    environment:
+      ADMINER_DEFAULT_SERVER: postgres
+    networks:
+      - postgres
+
+
+networks:
+  postgres:
+    driver: bridge
+
+volumes:
+    postgres:
+    pgadmin:

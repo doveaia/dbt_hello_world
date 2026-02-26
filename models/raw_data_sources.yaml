@@ -1,0 +1,17 @@
+version: 2
+sources:
+  - name: raw
+    database: spike_source # catalogue Trino
+    schema: public 
+    tables:
+      - name: addresses
+        columns:
+          - name: company_id
+            tests:
+              - not_null
+              - unique
+          - name: address
+          - name: total_spend
+      - name: cities
+        columns:
+          - name: city
